@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="صفحه تماس با Learnora - پلتفرم آموزشی پیشرفته با هوش مصنوعی">
+    <title>Learnora</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="./IMG/Learnora2.png" type="image/x-icon">
+    <script>
+        (function(){
+            emailjs.init('XfoKjr8yXYNlMWrrd'); // Public Key شما
+        })();
+    </script>
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --primary-darker: #0a1121;
+            --secondary-dark: #1e293b;
+            --accent-blue: #3b82f6;
+            --accent-blue-light: #60a5fa;
+            --accent-green: #10b981;
+            --accent-cyan: #38bdf8;
+            --text-light: #f1f5f9;
+            --text-muted: #a8b3c0;
+            --text-gray: #cbd5e1;
+            --border-color: #334155;
+            --card-shadow: 0 10px 25px rgba(15, 23, 42, 0.5);
+            --transition: all 0.3s ease;
+            --skeleton-color: #1e293b;
+            --skeleton-highlight: #2d3b54;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-darker) 0%, var(--primary-dark) 100%);
+            color: var(--text-light);
+            font-family: 'Vazirmatn', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-blue-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent-green);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+            font-size: 1.05rem;
+        }
+
+        nav a:hover {
+            color: var(--accent-blue);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .header-btns {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 1rem;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--accent-blue);
+        }
+
+        .btn-login:hover {
+            background: rgba(59, 130, 246, 0.15);
+        }
+
+        .btn-start {
+            background: linear-gradient(90deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Mobile Menu */
+        nav ul.mobile-active {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 70px;
+            right: 0;
+            width: 100%;
+            background: var(--secondary-dark);
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        nav ul.mobile-active li {
+            margin: 10px 0;
+        }
+
+        .header-btns.mobile-active {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Contact Hero Section */
+        .contact-hero {
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .contact-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-hero p {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: rgba(15, 23, 42, 0.7);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
+            border-radius: 2px;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .contact-container .contact-info {
+            width: 100%;
+            max-width: 600px; /* محدود کردن عرض برای ظاهر بهتر */
+        }
+
+        @media (max-width: 992px) {
+            .contact-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-container .contact-info,
+            .contact-container .contact-form {
+                width: 100%;
+                max-width: 600px;
+            }
+        }
+
+        .contact-info {
+            background: var(--secondary-dark);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--accent-blue-light);
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+            flex-shrink: 0;
+        }
+
+        .contact-text {
+            color: var(--text-gray);
+        }
+
+        .contact-text h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--text-light);
+        }
+
+        .contact-form {
+            background: var(--secondary-dark);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-form h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--accent-blue-light);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--primary-dark);
+            color: var(--text-light);
+            font-family: 'Vazirmatn', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 80px 0;
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            display: block;
+            border: none;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 100px 0;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--secondary-dark);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .faq-question i {
+            transition: var(--transition);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-gray);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 0 20px 20px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-darker);
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-about h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-blue-light);
+        }
+
+        .footer-about p {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .footer-links h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent-blue-light);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+            padding-right: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary-dark);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-blue);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .header-btns {
+                display: none;
+            }
+
+            .contact-hero {
+                padding: 100px 0 60px;
+            }
+
+            .contact-hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-about {
+                grid-column: 1;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contact-hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+
+            .btn {
+                padding: 8px 18px;
+                font-size: 0.95rem;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<!-- Header -->
+<header>
+    <div class="container header-container">
+        <div class="logo">
+            <img src="./IMG/Learnora2.png" alt="" style="width: 50px">
+            <span>Learnora</span>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">خانه</a></li>
+                <li><a href="about_us.html">درباره ما</a></li>
+                <li><a href="#" class="active" aria-current="page">تماس</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-btns">
+            <a href="question_generator.html" class="btn btn-start">شروع کن</a>
+        </div>
+
+        <button class="mobile-menu-btn" aria-label="منو">
+            <!--            <i class="fas fa-bars" aria-hidden="true"></i>-->
+        </button>
+    </div>
+</header>
+
+<main>
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="contact-hero-content">
+                <h1>با ما در ارتباط باشید</h1>
+                <p>ما در Learnora همیشه آماده پاسخگویی به سوالات، پیشنهادات و انتقادات شما هستیم. تیم پشتیبانی ما به صورت 24/7 آماده خدمت‌رسانی به شما کاربران عزیز می‌باشد.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>راه های ارتباطی</h2>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>اطلاعات تماس</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone" aria-hidden="true"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>تلفن</h4>
+                                <p>09907588488</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>ایمیل</h4>
+                                <p>learnora.uni@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock" aria-hidden="true"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>ساعات کاری</h4>
+                                <p>شنبه تا پنجشنبه: ۸ صبح تا ۵ عصر</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>سوالات متداول</h2>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>چگونه می‌توانم از خدمات Learnora استفاده کنم؟</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>در حال حاضر Learnora برای استفاده ی افراد به صورت شخصی، ساخته نشده است و به صورت سفارشی سازی شده فقط در اختیار مدارس و آموزشگاه ها قرار می گیرد.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>هزینه استفاده از پلتفرم چقدر است؟</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>بسته به نیاز مشتریان،Learnora سه پنل مختلف دارد که اولی تحت وب، دومی تحت اپلیکیشن های داخلی بله و روبیکا و سومی تحت اپلیکیشن تلگرام هستند که هر کدام هزینه ی مشخص شده ی خود را دارند.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>آیا استفاده از سوال ساز Learnora به صورت کامل رایگان است؟</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>بله، استفاده از سوال ساز Learnora در سایت کاملا رایگان بوده و نیاز به حتی ثبت نام در سایت هم ندارد.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>درباره Learnora</h3>
+                <p>پلتفرم Learnora با استفاده از پیشرفته‌ترین تکنولوژی‌های هوش مصنوعی طراحی شده تا تجربه یادگیری رو برای دانش‌آموزان و دانشجویان متحول کنه. ما باور داریم هر کسی می‌تونه با ابزارهای مناسب به بهترین نسخه خودش تبدیل بشه.</p>
+                <div class="social-links">
+                    <a href="https://web.telegram.org/k/" aria-label="تلگرام Learnora"><i class="fab fa-telegram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="اینستاگرام Learnora"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="لینکدین Learnora"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h3>لینک‌های مفید</h3>
+                <ul>
+                    <li><a href="index.html">صفحه اصلی</a></li>
+                    <li><a href="about_us.html">درباره ما</a></li>
+                    <li><a href="index.html#pricing">پلن‌ها</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>پشتیبانی</h3>
+                <ul>
+                    <li><a href="contact_us.html">تماس با ما</a></li>
+                    <li><a href="#faq">پرسش‌های متداول</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>© 2025 Learnora. تمام حقوق محفوظ است. | طراحی شده با ❤️ برای آینده‌سازان ایران</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const nav = document.querySelector('nav ul');
+    const headerBtns = document.querySelector('.header-btns');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        const isActive = nav.classList.contains('mobile-active');
+        nav.classList.toggle('mobile-active');
+        headerBtns.classList.toggle('mobile-active');
+        mobileMenuBtn.innerHTML = isActive ? '<i class="fas fa-bars" aria-hidden="true"></i>' : '<i class="fas fa-times" aria-hidden="true"></i>';
+        mobileMenuBtn.setAttribute('aria-label', isActive ? 'باز کردن منو' : 'بستن منو');
+    });
+
+    // FAQ Accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+            item.classList.toggle('active');
+        });
+    });
+
+    // Form Submission with EmailJS
+    const contactForm = document.getElementById('contactForm');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            console.log({ name, email, subject, message }); // برای دیباگ
+            if (name && email && subject && message) {
+                emailjs.sendForm('service_cyo6ix9', 'template_r8jxvku', this)
+                    .then(() => {
+                        alert('پیام شما با موفقیت ارسال شد. به زودی با شما تماس خواهیم گرفت.');
+                        contactForm.reset();
+                    }, (error) => {
+                        alert('خطا در ارسال پیام: ' + JSON.stringify(error));
+                    });
+            } else {
+                alert('لطفاً تمامی فیلدهای ضروری را پر کنید.');
+            }
+        });
+    }
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId !== '#') {
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            }
+            // Close mobile menu if open
+            if (nav.classList.contains('mobile-active')) {
+                nav.classList.remove('mobile-active');
+                headerBtns.classList.remove('mobile-active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i>';
+                mobileMenuBtn.setAttribute('aria-label', 'باز کردن منو');
+            }
+        });
+    });
+</script>
+</body>
+</html>
